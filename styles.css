@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
+
+:root {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  font-family: 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.fade-in {
+  animation: fadeIn 0.22s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.track-badge-기초 {
+  background-color: #e0e7ff;
+  color: #3730a3;
+}
+.dark .track-badge-기초 {
+  background-color: rgba(49, 46, 129, 0.55);
+  color: #c7d2fe;
+}
+
+.track-badge-Antigravity {
+  background-color: #dcfce7;
+  color: #166534;
+}
+.dark .track-badge-Antigravity {
+  background-color: rgba(20, 83, 45, 0.55);
+  color: #bbf7d0;
+}
+
+.track-badge-Copilot {
+  background-color: #e0f2fe;
+  color: #075985;
+}
+.dark .track-badge-Copilot {
+  background-color: rgba(12, 74, 110, 0.55);
+  color: #bae6fd;
+}
+
+.track-badge-수익화 {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+.dark .track-badge-수익화 {
+  background-color: rgba(120, 53, 15, 0.55);
+  color: #fde68a;
+}

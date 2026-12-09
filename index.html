@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>정년퇴직 D-2년 AI 학습·수익화 마스터 허브</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', '"Inter"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-zinc-950 dark:text-zinc-100 min-h-screen transition-colors duration-200">
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-zinc-900/90 backdrop-blur border-b border-slate-200 dark:border-zinc-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-sm shadow-indigo-600/25 shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <div>
+          <h1 id="headerTitle" class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">정년퇴직 D-2년 AI 올인 · 수익화 마스터 허브</h1>
+          <p id="headerSubtitle" class="text-xs text-slate-500 dark:text-zinc-400">회사(Copilot Studio) + 집(Google Antigravity) 투트랙으로 만드는 제2의 커리어</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="btnAddLogTop" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          <span>오늘 공부 기록</span>
+        </button>
+        <button id="btnProfileSettings" type="button" title="정년퇴직일 및 목표 설정" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-700 dark:text-zinc-200 text-xs sm:text-sm font-semibold transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span class="hidden sm:inline">목표 설정</span>
+        </button>
+        <button id="btnThemeToggle" type="button" title="다크 모드 전환" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-700 dark:text-zinc-200 transition cursor-pointer" aria-label="다크 모드 전환">
+          <svg id="iconSun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg id="iconMoon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+        <div class="relative">
+          <button id="btnMenuMore" type="button" title="백업 및 초기화" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-700 dark:text-zinc-200 transition cursor-pointer" aria-label="더보기 메뉴">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.75a.75.75 0 110-1.5.75.75 0 010 1.5zM12 12.75a.75.75 0 110-1.5.75.75 0 010 1.5zM12 18.75a.75.75 0 110-1.5.75.75 0 010 1.5z"/></svg>
+          </button>
+          <div id="moreDropdown" class="hidden absolute right-0 mt-2 w-52 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 shadow-lg py-1.5 z-40">
+            <button id="btnExportJson" type="button" class="w-full text-left px-4 py-2 text-xs sm:text-sm hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer">JSON 백업 내보내기</button>
+            <label class="block w-full text-left px-4 py-2 text-xs sm:text-sm hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer">
+              <span>JSON 백업 불러오기</span>
+              <input id="inputImportJson" type="file" accept="application/json,.json" class="hidden" />
+            </label>
+            <div class="my-1 border-t border-slate-100 dark:border-zinc-800"></div>
+            <button id="btnResetDefault" type="button" class="w-full text-left px-4 py-2 text-xs sm:text-sm text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 cursor-pointer">초기 계획으로 복원</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+    <!-- Hero Context Banner -->
+    <section class="rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-900 to-violet-800 text-white p-5 sm:p-6 shadow-md">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="space-y-2.5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>정년퇴직 D-2년 올인 프로젝트</span>
+            <span class="opacity-60">·</span>
+            <span>현업 실무자 → AI 1인 크리에이터 & 컨설턴트</span>
+          </div>
+          <h2 class="text-lg sm:text-2xl font-extrabold leading-snug">회사에서는 <span class="text-sky-300">Copilot Studio</span>, 집에서는 <span class="text-emerald-300">Antigravity</span>로<br class="hidden sm:inline" /> 2년 뒤 수익화 가능한 AI 자산을 완성한다</h2>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <span class="px-2.5 py-1 rounded-lg bg-white/15 text-xs font-medium">LLM 기본서 3권 완독</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/15 text-xs font-medium">ChatGPT·Gemini·Perplexity 1년+</span>
+            <span class="px-2.5 py-1 rounded-lg bg-sky-400/20 border border-sky-300/30 text-xs font-medium">회사: Copilot Studio 업무 에이전트</span>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-400/20 border border-emerald-300/30 text-xs font-medium">집: Google Antigravity 홈페이지 실습</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/15 text-xs font-medium">양실장의 바이브코딩대학 수강 중</span>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 min-w-[245px] shrink-0 space-y-2.5 border border-white/15">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-white/85">정년퇴직 목표 카운트다운</span>
+            <span id="heroDdayBadge" class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-extrabold text-xs">D-731</span>
+          </div>
+          <p id="heroDdayDate" class="text-[11px] text-white/75">목표일: 2028.12.10</p>
+          <div class="pt-1 border-t border-white/15 space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-medium text-white/90">
+              <span>2년 로드맵 달성률</span>
+              <span id="heroProgressText" class="font-extrabold text-sm text-emerald-300">0%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-black/30 overflow-hidden">
+              <div id="heroProgressBar" class="h-full bg-gradient-to-r from-emerald-400 to-teal-300 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex items-center gap-1.5 p-1.5 rounded-xl bg-slate-200/75 dark:bg-zinc-800/80 overflow-x-auto no-scrollbar">
+      <button type="button" data-tab="dashboard" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap cursor-pointer">대시보드</button>
+      <button type="button" data-tab="roadmap" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap cursor-pointer">2년 마스터 로드맵</button>
+      <button type="button" data-tab="logs" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap cursor-pointer">루틴 & 학습 일지 <span id="tabLogCount" class="ml-1 text-xs opacity-75">0</span></button>
+      <button type="button" data-tab="portfolio" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap cursor-pointer">내 포트폴리오 <span id="tabPortfolioCount" class="ml-1 text-xs opacity-75">0</span></button>
+      <button type="button" data-tab="ideas" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap cursor-pointer">퇴직 후 수익화 보드 <span id="tabIdeaCount" class="ml-1 text-xs opacity-75">0</span></button>
+      <button type="button" data-tab="resources" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap cursor-pointer">유튜브 즐겨찾기 <span id="tabYoutubeCount" class="ml-1 text-xs opacity-75">0</span></button>
+    </nav>
+
+    <!-- Dynamic View Container -->
+    <section id="viewContainer" class="fade-in"></section>
+  </main>
+
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-slate-400 dark:text-zinc-500">
+    모든 체크 내역·학습 일지·포트폴리오·수익화 아이디어는 브라우저(localStorage)에 자동 저장되며, 상단 메뉴에서 JSON 백업/복원이 가능합니다.
+  </footer>
+
+  <!-- Modal: Profile & Goal Settings -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 w-full max-w-md shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 dark:border-zinc-800 flex items-center justify-between">
+        <h3 class="text-base font-bold">목표일 및 주간 학습 설정</h3>
+        <button type="button" data-close-modal="settingsModal" class="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer">✕</button>
+      </div>
+      <form id="settingsForm" class="p-5 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-300 mb-1">정년퇴직 목표일 (D-Day 기준)</label>
+          <input id="settingRetireDate" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-300 mb-1">주간 목표 학습 시간 (분) — 예: 420분 = 주 7시간</label>
+          <input id="settingWeeklyMinutes" type="number" min="60" max="2400" step="30" required class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="settingsModal" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 text-sm font-medium cursor-pointer">취소</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold cursor-pointer">저장하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add Task -->
+  <div id="taskModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 w-full max-w-md shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 dark:border-zinc-800 flex items-center justify-between">
+        <h3 class="text-base font-bold">학습 과제 추가</h3>
+        <button type="button" data-close-modal="taskModal" class="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer">✕</button>
+      </div>
+      <form id="taskForm" class="p-5 space-y-4">
+        <input type="hidden" id="taskPhaseId" />
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-300 mb-1">트랙 구분</label>
+          <select id="taskTrackSelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm">
+            <option value="Antigravity">Antigravity (집 · 바이브코딩)</option>
+            <option value="Copilot Studio">Copilot Studio (회사 · 에이전트)</option>
+            <option value="수익화">수익화 (콘텐츠 · 상품 · 강의)</option>
+            <option value="기초">기초 (이론 · 전략 · 회고)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-300 mb-1">과제 내용 *</label>
+          <input id="taskTitleInput" type="text" required placeholder="예: Antigravity로 개인 홈페이지 방명록 기능 추가" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-300 mb-1">세부 메모 / 실행 팁</label>
+          <input id="taskNoteInput" type="text" placeholder="예: 주말 오전 1시간 집중" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="taskModal" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 text-sm font-medium cursor-pointer">취소</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold cursor-pointer">추가하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add Study Log -->
+  <div id="logModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 w-full max-w-md shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 dark:border-zinc-800 flex items-center justify-between">
+        <h3 class="text-base font-bold">오늘의 학습 기록</h3>
+        <button type="button" data-close-modal="logModal" class="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer">✕</button>
+      </div>
+      <form id="logForm" class="p-5 space-y-4">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-300 mb-1">날짜 *</label>
+            <input id="logDateInput" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-300 mb-1">학습 시간(분) *</label>
+            <input id="logMinutesInput" type="number" min="5" max="720" value="60" required class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-300 mb-1">활동 구분</label>
+            <select id="logCategorySelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm">
+              <option value="집 · Antigravity">집 · Antigravity</option>
+              <option value="회사 · Copilot Studio">회사 · Copilot Studio</option>
+              <option value="강의 · 독서">강의 · 독서</option>
+              <option value="수익화 실험">수익화 실험</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-300 mb-1">연결 단계</label>
+            <select id="logPhaseSelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm"></select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-300 mb-1">학습 내용 & 핵심 인사이트 *</label>
+          <textarea id="logContentInput" rows="3" required placeholder="오늘 해결한 문제, 새로 배운 AI 기능, 수익화 글감으로 쓸 아이디어를 남겨보세요." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="logModal" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 text-sm font-medium cursor-pointer">취소</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold cursor-pointer">저장하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add Portfolio Project -->
+  <div id="portfolioModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 w-full max-w-md shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 dark:border-zinc-800 flex items-center justify-between">
+        <h3 class="text-base font-bold">포트폴리오 프로젝트 등록</h3>
+        <button type="button" data-close-modal="portfolioModal" class="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer">✕</button>
+      </div>
+      <form id="portfolioForm" class="p-5 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-300 mb-1">프로젝트명 *</label>
+          <input id="projTitleInput" type="text" required placeholder="예: 은퇴 생활비 AI 시뮬레이터" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-300 mb-1">주요 툴</label>
+            <select id="projToolSelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm">
+              <option value="Google Antigravity">Google Antigravity</option>
+              <option value="Copilot Studio">Copilot Studio</option>
+              <option value="Claude / Gemini">Claude / Gemini</option>
+              <option value="멀티 AI 툴">멀티 AI 툴</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-300 mb-1">상태</label>
+            <select id="projStatusSelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm">
+              <option value="기획중">기획중</option>
+              <option value="제작중">제작중</option>
+              <option value="완성">완성</option>
+              <option value="운영중">운영중</option>
+              <option value="배포완료">배포완료</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-300 mb-1">연결 경로 또는 URL (선택)</label>
+          <input id="projLinkInput" type="text" placeholder="예: ../my-app/index.html 또는 https://..." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-300 mb-1">프로젝트 설명</label>
+          <textarea id="projDescInput" rows="2" placeholder="어떤 문제를 해결하며 무엇을 배웠는지 간단히 적어주세요." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="portfolioModal" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 text-sm font-medium cursor-pointer">취소</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold cursor-pointer">등록하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add Monetization Idea -->
+  <div id="ideaModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 w-full max-w-md shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 dark:border-zinc-800 flex items-center justify-between">
+        <h3 class="text-base font-bold">퇴직 후 수익화 아이디어 추가</h3>
+        <button type="button" data-close-modal="ideaModal" class="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer">✕</button>
+      </div>
+      <form id="ideaForm" class="p-5 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-300 mb-1">아이디어 제목 *</label>
+          <input id="ideaTitleInput" type="text" required placeholder="예: 중장년 AI 입문 원데이 워크숍" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-300 mb-1">수익화 트랙</label>
+            <select id="ideaTypeSelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm">
+              <option value="콘텐츠 · 유튜브 쇼츠">콘텐츠 · 유튜브 쇼츠</option>
+              <option value="바이브코딩 웹앱/템플릿">바이브코딩 웹앱/템플릿</option>
+              <option value="강의 · 컨설팅 · 전자책">강의 · 컨설팅 · 전자책</option>
+              <option value="자동화 대행 서비스">자동화 대행 서비스</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-300 mb-1">진행 상태</label>
+            <select id="ideaStatusSelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm">
+              <option value="아이디어">아이디어</option>
+              <option value="기획중">기획중</option>
+              <option value="파일럿 검증">파일럿 검증</option>
+              <option value="퇴직 후 런칭 준비">퇴직 후 런칭 준비</option>
+              <option value="수익화">수익화</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-300 mb-1">예상 수익 모델</label>
+          <input id="ideaRevenueInput" type="text" placeholder="예: 강의료 + 전자책 판매 + 제휴 링크" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-300 mb-1">상세 실행 메모</label>
+          <textarea id="ideaDescInput" rows="3" placeholder="타깃 고객, 내 강점 연결 포인트, 필요한 AI 툴을 기록하세요." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="ideaModal" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 text-sm font-medium cursor-pointer">취소</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold cursor-pointer">저장하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add Resource Link -->
+  <div id="resourceModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 w-full max-w-md shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 dark:border-zinc-800 flex items-center justify-between">
+        <h3 class="text-base font-bold">학습 채널 / 리소스 추가</h3>
+        <button type="button" data-close-modal="resourceModal" class="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer">✕</button>
+      </div>
+      <form id="resourceForm" class="p-5 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-300 mb-1">채널 / 사이트 이름 *</label>
+          <input id="resNameInput" type="text" required placeholder="예: Google Antigravity 공식 가이드" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-300 mb-1">URL *</label>
+          <input id="resUrlInput" type="url" required placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-300 mb-1">분류 태그</label>
+          <input id="resTagInput" type="text" placeholder="예: 유튜브 · Phase 2" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-300 mb-1">설명</label>
+          <textarea id="resDescInput" rows="2" placeholder="어떤 내용을 참고하기 좋은지 적어주세요." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="resourceModal" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 text-sm font-medium cursor-pointer">취소</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold cursor-pointer">추가하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: YouTube Channel Add/Edit -->
+  <div id="ytChannelModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 w-full max-w-md shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 dark:border-zinc-800 flex items-center justify-between">
+        <h3 id="ytChannelModalTitle" class="text-base font-bold">새 유튜브 채널 추가</h3>
+        <button type="button" data-close-modal="ytChannelModal" class="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer">✕</button>
+      </div>
+      <form id="ytChannelForm" class="p-5 space-y-4">
+        <input type="hidden" id="ytChannelEditId" />
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-300 mb-1">채널명 *</label>
+          <input id="ytChannelTitleInput" type="text" required placeholder="예: 양실장의 바이브코딩대학" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/40" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-300 mb-1">유튜브 채널 URL *</label>
+          <input id="ytChannelUrlInput" type="url" required placeholder="https://www.youtube.com/@handle 또는 /channel/..." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/40" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-300 mb-1">카테고리</label>
+            <input id="ytChannelCategoryInput" type="text" list="ytCategorySuggestions" placeholder="예: 바이브코딩" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/40" />
+            <datalist id="ytCategorySuggestions">
+              <option value="바이브코딩"></option>
+              <option value="AI 에이전트"></option>
+              <option value="IT/AI 뉴스"></option>
+              <option value="업무자동화"></option>
+              <option value="개발/테크"></option>
+              <option value="Copilot Studio"></option>
+              <option value="수익화/유튜브"></option>
+            </datalist>
+          </div>
+          <div class="flex items-end pb-2">
+            <label class="inline-flex items-center gap-2 text-sm cursor-pointer select-none">
+              <input id="ytChannelPinnedInput" type="checkbox" class="w-4 h-4 rounded text-red-600 focus:ring-red-500" />
+              <span class="font-medium">상단 고정(★)</span>
+            </label>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-300 mb-1">채널 설명 / 개인 학습 메모</label>
+          <textarea id="ytChannelMemoInput" rows="2" placeholder="이 채널을 즐겨찾기한 이유나 참고할 단계(Phase)를 적어보세요." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/40"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="ytChannelModal" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 text-sm font-medium cursor-pointer">취소</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold cursor-pointer">저장하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: YouTube Video Add/Edit -->
+  <div id="ytVideoModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 w-full max-w-md shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 dark:border-zinc-800 flex items-center justify-between">
+        <h3 id="ytVideoModalTitle" class="text-base font-bold">유튜브 영상 북마크 추가</h3>
+        <button type="button" data-close-modal="ytVideoModal" class="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer">✕</button>
+      </div>
+      <form id="ytVideoForm" class="p-5 space-y-4">
+        <input type="hidden" id="ytVideoEditId" />
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-300 mb-1">유튜브 영상 URL *</label>
+          <input id="ytVideoUrlInput" type="url" required placeholder="https://www.youtube.com/watch?v=... 또는 youtu.be/..." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/40" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-300 mb-1">영상 제목 *</label>
+          <input id="ytVideoTitleInput" type="text" required placeholder="기억하기 쉬운 영상 제목을 입력하세요" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/40" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-300 mb-1">연결할 채널</label>
+            <select id="ytVideoChannelSelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm cursor-pointer"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-300 mb-1">재생 시간 (선택)</label>
+            <input id="ytVideoDurationInput" type="text" placeholder="예: 23:52" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/40" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-zinc-300 mb-1">시청 메모 / 타임스탬프</label>
+          <textarea id="ytVideoMemoInput" rows="2" placeholder="핵심 포인트나 나중에 다시 볼 구간을 남겨보세요." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/40"></textarea>
+        </div>
+        <div class="flex items-center gap-5">
+          <label class="inline-flex items-center gap-2 text-sm cursor-pointer select-none">
+            <input id="ytVideoWatchLaterInput" type="checkbox" checked class="w-4 h-4 rounded text-red-600 focus:ring-red-500" />
+            <span>나중에 볼 영상</span>
+          </label>
+          <label class="inline-flex items-center gap-2 text-sm cursor-pointer select-none">
+            <input id="ytVideoWatchedInput" type="checkbox" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" />
+            <span>시청 완료</span>
+          </label>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="ytVideoModal" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 text-sm font-medium cursor-pointer">취소</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold cursor-pointer">저장하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: YouTube Video Preview Player -->
+  <div id="ytPlayerModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 w-full max-w-3xl shadow-2xl overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-100 dark:border-zinc-800 flex items-center justify-between gap-3">
+        <h3 id="ytPlayerTitle" class="text-sm sm:text-base font-bold truncate">영상 미리보기</h3>
+        <div class="flex items-center gap-2 shrink-0 flex-wrap justify-end">
+          <button id="ytPlayerLogBtn" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer">학습 일지에 기록</button>
+          <a id="ytPlayerExternalLink" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold">유튜브에서 열기 ↗</a>
+          <button type="button" data-close-modal="ytPlayerModal" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer">✕</button>
+        </div>
+      </div>
+      <div class="aspect-video bg-black w-full">
+        <iframe id="ytPlayerIframe" class="w-full h-full" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Confirm -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 w-full max-w-sm shadow-2xl p-5 space-y-4">
+      <h3 id="confirmTitle" class="text-base font-bold">확인</h3>
+      <p id="confirmMessage" class="text-sm text-slate-600 dark:text-zinc-300"></p>
+      <div class="flex justify-end gap-2">
+        <button id="confirmCancelBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 text-sm font-medium cursor-pointer">취소</button>
+        <button id="confirmOkBtn" type="button" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold cursor-pointer">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-sm font-medium shadow-lg"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

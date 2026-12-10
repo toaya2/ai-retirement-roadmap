@@ -20,6 +20,7 @@
     ytCategory: '전체',
     ytSearch: '',
     ytSort: 'pinned',
+    routineOpenMobile: false,
     darkMode: false
   };
 
@@ -220,14 +221,23 @@
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     const diffDays = Math.ceil((targetDate - today) / (1000 * 60 * 60 * 24));
     const ddayText = diffDays > 0 ? `D-${diffDays}` : diffDays === 0 ? 'D-Day!' : `D+${Math.abs(diffDays)}`;
-    document.getElementById('heroDdayBadge').textContent = ddayText;
-    document.getElementById('heroDdayDate').textContent = `목표 정년퇴직일: ${retireStr.replace(/-/g, '.')}`;
+    const ddayDesktop = document.getElementById('heroDdayBadge');
+    const ddayMobile = document.getElementById('heroDdayBadgeMobile');
+    if (ddayDesktop) ddayDesktop.textContent = ddayText;
+    if (ddayMobile) ddayMobile.textContent = ddayText;
+    document.getElementById('heroDdayDate').textContent = `목표일: ${retireStr.replace(/-/g, '.')}`;
 
     document.querySelectorAll('.nav-tab').forEach(btn => {
       const active = btn.dataset.tab === state.activeTab;
       btn.className = active
-        ? 'nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition whitespace-nowrap cursor-pointer bg-white dark:bg-zinc-900 text-indigo-600 dark:text-indigo-400 shadow-xs'
-        : 'nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap cursor-pointer text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white';
+        ? 'nav-tab px-3.5 py-2 rounded-lg text-sm font-bold transition whitespace-nowrap cursor-pointer bg-white dark:bg-zinc-900 text-indigo-600 dark:text-indigo-400 shadow-xs'
+        : 'nav-tab px-3.5 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap cursor-pointer text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white';
+    });
+
+    document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+      const active = btn.dataset.tab === state.activeTab;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-current', active ? 'page' : 'false');
     });
   }
 
@@ -243,30 +253,30 @@
 
     const container = document.getElementById('viewContainer');
     container.innerHTML = `
-      <div class="space-y-5">
+      <div class="space-y-4 sm:space-y-5">
         <!-- KPI Cards -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-          <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 p-4 space-y-1">
-            <span class="text-xs font-medium text-slate-500 dark:text-zinc-400">전체 로드맵 과제</span>
-            <p class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">${stats.doneTasks} <span class="text-sm font-semibold text-slate-400">/ ${stats.totalTasks}</span></p>
-            <p class="text-xs text-slate-500 dark:text-zinc-400">달성률 ${stats.totalPct}% · 포트폴리오 ${state.portfolio.length}건</p>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
+          <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 p-3.5 sm:p-4 space-y-1">
+            <span class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-zinc-400">전체 로드맵 과제</span>
+            <p class="text-xl sm:text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">${stats.doneTasks} <span class="text-xs sm:text-sm font-semibold text-slate-400">/ ${stats.totalTasks}</span></p>
+            <p class="text-[11px] sm:text-xs text-slate-500 dark:text-zinc-400">달성률 ${stats.totalPct}% · 포폴 ${state.portfolio.length}건</p>
           </div>
-          <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 p-4 space-y-1">
-            <span class="text-xs font-medium text-slate-500 dark:text-zinc-400">Year 1 (AI 실전 올인)</span>
-            <p class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">${y1Pct}%</p>
-            <p class="text-xs text-slate-500 dark:text-zinc-400">${stats.year1Done} / ${stats.year1Total} 과제 완료</p>
+          <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 p-3.5 sm:p-4 space-y-1">
+            <span class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-zinc-400">Year 1 (학습 올인)</span>
+            <p class="text-xl sm:text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">${y1Pct}%</p>
+            <p class="text-[11px] sm:text-xs text-slate-500 dark:text-zinc-400">${stats.year1Done} / ${stats.year1Total} 완료</p>
           </div>
-          <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 p-4 space-y-1">
-            <span class="text-xs font-medium text-slate-500 dark:text-zinc-400">Year 2 (퇴직 후 수익화)</span>
-            <p class="text-2xl font-extrabold text-amber-600 dark:text-amber-400">${y2Pct}%</p>
-            <p class="text-xs text-slate-500 dark:text-zinc-400">${stats.year2Done} / ${stats.year2Total} 과제 완료</p>
+          <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 p-3.5 sm:p-4 space-y-1">
+            <span class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-zinc-400">Year 2 (수익화)</span>
+            <p class="text-xl sm:text-2xl font-extrabold text-amber-600 dark:text-amber-400">${y2Pct}%</p>
+            <p class="text-[11px] sm:text-xs text-slate-500 dark:text-zinc-400">${stats.year2Done} / ${stats.year2Total} 완료</p>
           </div>
-          <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 p-4 space-y-1.5">
-            <div class="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-zinc-400">
+          <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 p-3.5 sm:p-4 space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] sm:text-xs font-medium text-slate-500 dark:text-zinc-400">
               <span>최근 7일 학습</span>
               <span class="font-bold text-indigo-600 dark:text-indigo-400">${weeklyPct}%</span>
             </div>
-            <p class="text-xl font-extrabold text-slate-900 dark:text-white">${stats.weeklyMinutes}분 <span class="text-xs font-medium text-slate-400">/ ${weeklyGoal}분</span></p>
+            <p class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">${stats.weeklyMinutes}분 <span class="text-[11px] sm:text-xs font-medium text-slate-400">/ ${weeklyGoal}분</span></p>
             <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-zinc-800 overflow-hidden">
               <div class="h-full bg-indigo-600 rounded-full" style="width:${weeklyPct}%"></div>
             </div>
@@ -275,39 +285,39 @@
         </div>
 
         <!-- Focus + Chart -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div class="lg:col-span-7 bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 p-5 space-y-4">
-            <div class="flex items-start justify-between gap-3">
-              <div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+          <div class="lg:col-span-7 bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 p-4 sm:p-5 space-y-3.5 sm:space-y-4">
+            <div class="flex items-start justify-between gap-2.5">
+              <div class="min-w-0">
                 <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 mb-1.5">현재 집중 단계 · ${escapeHtml(cp.quarter)}</span>
-                <h3 class="text-base font-bold">${escapeHtml(cp.title)}</h3>
-                <p class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">${escapeHtml(cp.goal)}</p>
+                <h3 class="text-sm sm:text-base font-bold leading-snug">${escapeHtml(cp.title)}</h3>
+                <p class="text-xs text-slate-500 dark:text-zinc-400 mt-1">${escapeHtml(cp.goal)}</p>
               </div>
-              <button type="button" data-action="goto-tab" data-tab="roadmap" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 cursor-pointer">전체 로드맵 →</button>
+              <button type="button" data-action="goto-tab" data-tab="roadmap" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 text-xs font-bold text-indigo-600 dark:text-indigo-400 shrink-0 cursor-pointer">전체 →</button>
             </div>
 
             <div class="space-y-2">
               ${nextTasks.length === 0 ? `<p class="text-sm text-emerald-600 font-semibold py-6 text-center">축하합니다! 모든 2년 로드맵 과제를 완료했습니다!</p>` : nextTasks.map(t => `
-                <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 dark:bg-zinc-800/60 hover:bg-slate-100 dark:hover:bg-zinc-800 transition cursor-pointer">
-                  <input type="checkbox" data-action="toggle-task" data-phase="${escapeHtml(cp.id)}" data-task="${escapeHtml(t.id)}" ${t.done ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer" />
-                  <div class="min-w-0 flex-1 space-y-0.5">
+                <label class="flex items-start gap-3 p-3.5 sm:p-3 rounded-xl bg-slate-50 dark:bg-zinc-800/60 active:bg-slate-100 hover:bg-slate-100 dark:hover:bg-zinc-800 transition cursor-pointer">
+                  <input type="checkbox" data-action="toggle-task" data-phase="${escapeHtml(cp.id)}" data-task="${escapeHtml(t.id)}" ${t.done ? 'checked' : ''} class="mt-0.5 w-5 h-5 sm:w-4 sm:h-4 rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer shrink-0" />
+                  <div class="min-w-0 flex-1 space-y-1">
                     <div class="flex items-center gap-1.5 flex-wrap">
                       <span class="px-2 py-0.5 rounded text-[10px] font-bold ${trackBadgeClass(t.track)}">${escapeHtml(t.track || '기초')}</span>
-                      <p class="text-sm font-medium">${escapeHtml(t.title)}</p>
+                      <p class="text-sm font-medium leading-snug">${escapeHtml(t.title)}</p>
                     </div>
-                    ${t.note ? `<p class="text-xs text-slate-500 dark:text-zinc-400">${escapeHtml(t.note)}</p>` : ''}
+                    ${t.note ? `<p class="text-xs text-slate-500 dark:text-zinc-400 leading-relaxed">${escapeHtml(t.note)}</p>` : ''}
                   </div>
                 </label>
               `).join('')}
             </div>
           </div>
 
-          <div class="lg:col-span-5 bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 p-5 flex flex-col justify-between space-y-3">
+          <div class="lg:col-span-5 bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 p-4 sm:p-5 flex flex-col justify-between space-y-3">
             <div>
-              <h3 class="text-base font-bold">단계별 달성률 (Phase 1~8)</h3>
+              <h3 class="text-sm sm:text-base font-bold">단계별 달성률 (Phase 1~8)</h3>
               <p class="text-xs text-slate-500 dark:text-zinc-400">파랑: Year 1 학습 집중 · 주황: Year 2 수익화 준비</p>
             </div>
-            <div class="relative h-60 w-full">
+            <div class="relative h-52 sm:h-60 w-full">
               <canvas id="roadmapChart"></canvas>
             </div>
           </div>
@@ -402,27 +412,27 @@
     const tracks = ['all', 'Antigravity', 'Copilot Studio', '수익화', '기초'];
 
     container.innerHTML = `
-      <div class="space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button type="button" data-action="filter-year" data-year="all" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition cursor-pointer ${state.yearFilter === 'all' ? 'bg-slate-900 text-white dark:bg-white dark:text-zinc-900 border-transparent' : 'bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-800'}">전체 2년 (8단계)</button>
-            <button type="button" data-action="filter-year" data-year="1" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition cursor-pointer ${state.yearFilter === '1' ? 'bg-indigo-600 text-white border-transparent' : 'bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-800'}">Year 1 · AI 학습 올인</button>
-            <button type="button" data-action="filter-year" data-year="2" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition cursor-pointer ${state.yearFilter === '2' ? 'bg-amber-600 text-white border-transparent' : 'bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-800'}">Year 2 · 수익화 전환</button>
+      <div class="space-y-3.5 sm:space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <button type="button" data-action="filter-year" data-year="all" class="px-3.5 py-2 sm:py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition cursor-pointer whitespace-nowrap shrink-0 ${state.yearFilter === 'all' ? 'bg-slate-900 text-white dark:bg-white dark:text-zinc-900 border-transparent' : 'bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-800'}">전체 2년 (8단계)</button>
+            <button type="button" data-action="filter-year" data-year="1" class="px-3.5 py-2 sm:py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition cursor-pointer whitespace-nowrap shrink-0 ${state.yearFilter === '1' ? 'bg-indigo-600 text-white border-transparent' : 'bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-800'}">Year 1 · 학습 올인</button>
+            <button type="button" data-action="filter-year" data-year="2" class="px-3.5 py-2 sm:py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition cursor-pointer whitespace-nowrap shrink-0 ${state.yearFilter === '2' ? 'bg-amber-600 text-white border-transparent' : 'bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-800'}">Year 2 · 수익화 전환</button>
           </div>
-          <div class="flex items-center gap-2 text-xs">
+          <div class="flex items-center gap-2 text-xs self-end sm:self-auto">
             <button type="button" data-action="expand-all" class="px-3 py-1.5 rounded-lg bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer">모두 펼치기</button>
             <button type="button" data-action="collapse-all" class="px-3 py-1.5 rounded-lg bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer">모두 접기</button>
           </div>
         </div>
 
-        <div class="flex items-center gap-1.5 flex-wrap text-xs">
-          <span class="text-slate-500 dark:text-zinc-400 font-semibold mr-1">트랙 필터:</span>
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 text-xs">
+          <span class="text-slate-500 dark:text-zinc-400 font-semibold mr-1 shrink-0">트랙:</span>
           ${tracks.map(tr => `
-            <button type="button" data-action="filter-track" data-track="${escapeHtml(tr)}" class="px-2.5 py-1 rounded-lg font-semibold transition cursor-pointer ${state.trackFilter === tr ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-300'}">${tr === 'all' ? '전체 트랙' : escapeHtml(tr)}</button>
+            <button type="button" data-action="filter-track" data-track="${escapeHtml(tr)}" class="px-3 py-1.5 sm:py-1 rounded-lg font-semibold transition cursor-pointer whitespace-nowrap shrink-0 ${state.trackFilter === tr ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-300'}">${tr === 'all' ? '전체' : escapeHtml(tr)}</button>
           `).join('')}
         </div>
 
-        <div class="space-y-4">
+        <div class="space-y-3.5 sm:space-y-4">
           ${filteredPhases.map(p => {
             const visibleTasks = p.tasks.filter(t => state.trackFilter === 'all' || (t.track || '기초') === state.trackFilter);
             const total = p.tasks.length;
@@ -439,10 +449,13 @@
                   <div class="space-y-1.5 min-w-0 flex-1">
                     <div class="flex items-center gap-2 flex-wrap">
                       <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${badgeCls}">Year ${p.year} · ${escapeHtml(p.quarter)} (${escapeHtml(p.period)})</span>
-                      <span class="text-xs font-semibold text-slate-500 dark:text-zinc-400">${done}/${total} 완료 (${pct}%)</span>
+                      <span class="text-xs font-semibold text-slate-500 dark:text-zinc-400">${done}/${total} (${pct}%)</span>
                     </div>
-                    <h3 class="text-base font-bold">${escapeHtml(p.title)}</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 dark:text-zinc-300">${escapeHtml(p.goal)}</p>
+                    <h3 class="text-sm sm:text-base font-bold leading-snug">${escapeHtml(p.title)}</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-zinc-300 leading-relaxed">${escapeHtml(p.goal)}</p>
+                    <div class="sm:hidden w-full h-1.5 rounded-full bg-slate-200 dark:bg-zinc-800 overflow-hidden pt-0">
+                      <div class="h-full ${p.year === 1 ? 'bg-indigo-600' : 'bg-amber-500'} rounded-full transition-all" style="width:${pct}%"></div>
+                    </div>
                   </div>
                   <div class="flex items-center gap-2 shrink-0 pt-1">
                     <div class="hidden sm:block w-24 h-2 rounded-full bg-slate-200 dark:bg-zinc-800 overflow-hidden">
@@ -453,33 +466,33 @@
                 </div>
 
                 ${isOpen ? `
-                <div class="px-4 sm:px-5 pb-5 pt-2 border-t border-slate-100 dark:border-zinc-800 space-y-4">
+                <div class="px-4 sm:px-5 pb-5 pt-2.5 border-t border-slate-100 dark:border-zinc-800 space-y-4">
                   ${p.channels && p.channels.length ? `
                     <div class="flex items-center gap-1.5 flex-wrap text-xs">
-                      <span class="font-semibold text-slate-500 dark:text-zinc-400">추천 연계 채널:</span>
-                      ${p.channels.map(ch => `<button type="button" data-action="jump-yt-channel" data-channel-name="${escapeHtml(ch)}" class="px-2 py-0.5 rounded-md bg-red-50 hover:bg-red-100 dark:bg-red-950/30 dark:hover:bg-red-950/60 text-red-700 dark:text-red-300 font-medium transition cursor-pointer">▶ ${escapeHtml(ch)}</button>`).join('')}
+                      <span class="font-semibold text-slate-500 dark:text-zinc-400">추천 채널:</span>
+                      ${p.channels.map(ch => `<button type="button" data-action="jump-yt-channel" data-channel-name="${escapeHtml(ch)}" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 dark:bg-red-950/30 dark:hover:bg-red-950/60 text-red-700 dark:text-red-300 font-medium transition cursor-pointer">▶ ${escapeHtml(ch)}</button>`).join('')}
                     </div>
                   ` : ''}
 
                   <div class="space-y-2">
                     ${visibleTasks.length === 0 ? `<p class="text-xs text-slate-400 py-2">선택한 트랙 필터에 해당하는 과제가 없습니다.</p>` : visibleTasks.map(t => `
-                      <div class="flex items-start justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-zinc-800/50">
+                      <div class="flex items-start justify-between gap-2 p-3.5 sm:p-3 rounded-xl bg-slate-50 dark:bg-zinc-800/50">
                         <label class="flex items-start gap-3 flex-1 min-w-0 cursor-pointer">
-                          <input type="checkbox" data-action="toggle-task" data-phase="${escapeHtml(p.id)}" data-task="${escapeHtml(t.id)}" ${t.done ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer" />
-                          <div class="min-w-0 flex-1 space-y-0.5">
+                          <input type="checkbox" data-action="toggle-task" data-phase="${escapeHtml(p.id)}" data-task="${escapeHtml(t.id)}" ${t.done ? 'checked' : ''} class="mt-0.5 w-5 h-5 sm:w-4 sm:h-4 rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer shrink-0" />
+                          <div class="min-w-0 flex-1 space-y-1">
                             <div class="flex items-center gap-1.5 flex-wrap">
                               <span class="px-2 py-0.5 rounded text-[10px] font-bold ${trackBadgeClass(t.track)}">${escapeHtml(t.track || '기초')}</span>
-                              <p class="text-sm font-medium ${t.done ? 'line-through text-slate-400 dark:text-zinc-500' : ''}">${escapeHtml(t.title)}</p>
+                              <p class="text-sm font-medium leading-snug ${t.done ? 'line-through text-slate-400 dark:text-zinc-500' : ''}">${escapeHtml(t.title)}</p>
                             </div>
-                            ${t.note ? `<p class="text-xs text-slate-500 dark:text-zinc-400">${escapeHtml(t.note)}</p>` : ''}
+                            ${t.note ? `<p class="text-xs text-slate-500 dark:text-zinc-400 leading-relaxed">${escapeHtml(t.note)}</p>` : ''}
                           </div>
                         </label>
-                        <button type="button" data-action="delete-task" data-phase="${escapeHtml(p.id)}" data-task="${escapeHtml(t.id)}" title="과제 삭제" class="p-1 rounded-lg text-slate-400 hover:text-red-600 cursor-pointer shrink-0">✕</button>
+                        <button type="button" data-action="delete-task" data-phase="${escapeHtml(p.id)}" data-task="${escapeHtml(t.id)}" title="과제 삭제" class="w-8 h-8 inline-flex items-center justify-center rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 cursor-pointer shrink-0">✕</button>
                       </div>
                     `).join('')}
                   </div>
 
-                  <button type="button" data-action="open-add-task" data-phase="${escapeHtml(p.id)}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer">+ 이 단계에 학습 과제 추가</button>
+                  <button type="button" data-action="open-add-task" data-phase="${escapeHtml(p.id)}" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 cursor-pointer">+ 이 단계에 학습 과제 추가</button>
 
                   <div>
                     <label class="block text-xs font-semibold text-slate-500 dark:text-zinc-400 mb-1">단계별 개인 메모 / 회고 (자동 저장)</label>
@@ -502,26 +515,29 @@
     const doneRoutines = state.routines.filter(r => r.done).length;
 
     container.innerHTML = `
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- Weekly Routine Checklist -->
-        <div class="lg:col-span-5 bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 p-5 space-y-4 self-start">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <h3 class="text-base font-bold">이번 주 투트랙 실행 루틴 (${doneRoutines}/${state.routines.length})</h3>
-              <p class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">주 7시간 기준 · 회사 Copilot + 집 Antigravity 균형 배분</p>
-            </div>
-            <button type="button" data-action="reset-routines" class="text-xs font-semibold text-slate-500 hover:text-indigo-600 cursor-pointer shrink-0">주간 리셋</button>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+        <!-- Weekly Routine Checklist (Collapsible on mobile so logs stay immediately reachable) -->
+        <div class="lg:col-span-5 bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 p-4 sm:p-5 space-y-3.5 self-start">
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" data-action="toggle-routine-drawer" class="lg:pointer-events-none flex items-center gap-2 text-left min-w-0 flex-1 cursor-pointer">
+              <div class="min-w-0 flex-1">
+                <h3 class="text-sm sm:text-base font-bold">이번 주 실행 루틴 <span class="text-indigo-600 dark:text-indigo-400">(${doneRoutines}/${state.routines.length})</span></h3>
+                <p class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">주 7시간 기준 · 회사 Copilot + 집 Antigravity</p>
+              </div>
+              <svg class="lg:hidden w-5 h-5 text-slate-400 transition-transform shrink-0 ${state.routineOpenMobile ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <button type="button" data-action="reset-routines" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-zinc-800 text-xs font-semibold text-slate-600 dark:text-zinc-300 hover:text-indigo-600 cursor-pointer shrink-0">리셋</button>
           </div>
-          <div class="space-y-2">
+          <div class="${state.routineOpenMobile ? 'block' : 'hidden'} lg:block space-y-2">
             ${state.routines.map(r => `
-              <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 dark:bg-zinc-800/50 hover:bg-slate-100 dark:hover:bg-zinc-800 transition cursor-pointer">
-                <input type="checkbox" data-action="toggle-routine" data-id="${escapeHtml(r.id)}" ${r.done ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded text-indigo-600 cursor-pointer" />
+              <label class="flex items-start gap-3 p-3.5 sm:p-3 rounded-xl bg-slate-50 dark:bg-zinc-800/50 hover:bg-slate-100 dark:hover:bg-zinc-800 transition cursor-pointer">
+                <input type="checkbox" data-action="toggle-routine" data-id="${escapeHtml(r.id)}" ${r.done ? 'checked' : ''} class="mt-0.5 w-5 h-5 sm:w-4 sm:h-4 rounded text-indigo-600 cursor-pointer shrink-0" />
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center gap-1.5">
                     <span class="px-1.5 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-[10px] font-bold">${escapeHtml(r.day)}</span>
                     <span class="text-[11px] font-semibold text-slate-500 dark:text-zinc-400">${escapeHtml(r.track)}</span>
                   </div>
-                  <p class="text-xs sm:text-sm font-medium mt-0.5 ${r.done ? 'line-through text-slate-400' : ''}">${escapeHtml(r.title)}</p>
+                  <p class="text-xs sm:text-sm font-medium mt-0.5 leading-snug ${r.done ? 'line-through text-slate-400' : ''}">${escapeHtml(r.title)}</p>
                 </div>
               </label>
             `).join('')}
@@ -529,13 +545,13 @@
         </div>
 
         <!-- Study Log Feed -->
-        <div class="lg:col-span-7 space-y-4">
-          <div class="flex items-center justify-between">
-            <div>
-              <h3 class="text-base font-bold">학습 일지 (${sorted.length}건)</h3>
-              <p class="text-xs text-slate-500 dark:text-zinc-400">매일의 기록이 곧 유튜브 대본·블로그 글·전자책 원고가 됩니다.</p>
+        <div class="lg:col-span-7 space-y-3.5 sm:space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <h3 class="text-sm sm:text-base font-bold">학습 일지 (${sorted.length}건)</h3>
+              <p class="text-xs text-slate-500 dark:text-zinc-400">매일의 기록이 유튜브 대본·블로그 글·전자책 원고가 됩니다.</p>
             </div>
-            <button type="button" data-action="open-add-log" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold cursor-pointer">+ 기록 추가</button>
+            <button type="button" data-action="open-add-log" class="px-3.5 py-2.5 sm:py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold cursor-pointer shrink-0">+ 기록 추가</button>
           </div>
 
           ${sorted.length === 0 ? `
@@ -543,17 +559,17 @@
           ` : `
             <div class="space-y-3">
               ${sorted.map(l => `
-                <article class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 p-4 flex items-start justify-between gap-3">
+                <article class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 p-4 flex items-start justify-between gap-2.5">
                   <div class="space-y-1.5 min-w-0 flex-1">
-                    <div class="flex items-center gap-2 flex-wrap">
+                    <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
                       <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400">${escapeHtml(l.date)}</span>
                       <span class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-zinc-800 text-[11px] font-semibold">${escapeHtml(l.minutes)}분</span>
                       ${l.category ? `<span class="px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 text-[11px] font-semibold">${escapeHtml(l.category)}</span>` : ''}
-                      ${l.phaseId && phaseMap.has(l.phaseId) ? `<span class="text-[11px] text-slate-500 dark:text-zinc-400 truncate">${escapeHtml(phaseMap.get(l.phaseId))}</span>` : ''}
+                      ${l.phaseId && phaseMap.has(l.phaseId) ? `<span class="text-[11px] text-slate-500 dark:text-zinc-400 line-clamp-2 sm:truncate">${escapeHtml(phaseMap.get(l.phaseId))}</span>` : ''}
                     </div>
                     <p class="text-sm text-slate-800 dark:text-zinc-200 whitespace-pre-line leading-relaxed">${escapeHtml(l.content)}</p>
                   </div>
-                  <button type="button" data-action="delete-log" data-id="${escapeHtml(l.id)}" title="삭제" class="p-1 text-slate-400 hover:text-red-600 cursor-pointer shrink-0">✕</button>
+                  <button type="button" data-action="delete-log" data-id="${escapeHtml(l.id)}" title="삭제" class="w-8 h-8 inline-flex items-center justify-center rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 cursor-pointer shrink-0">✕</button>
                 </article>
               `).join('')}
             </div>
@@ -600,12 +616,12 @@
 
               <div class="pt-3 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between gap-2">
                 ${proj.link ? `
-                  <a href="${escapeHtml(proj.link)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
+                  <a href="${escapeHtml(proj.link)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-2 sm:py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 transition">
                     <span>프로젝트 열기 ↗</span>
                   </a>
-                ` : `<span class="text-xs text-slate-400">사내 전용 / 비공개 기록</span>`}
+                ` : `<span class="text-xs text-slate-400">사내 전용 / 비공개</span>`}
 
-                <select data-action="change-portfolio-status" data-id="${escapeHtml(proj.id)}" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs font-medium cursor-pointer">
+                <select data-action="change-portfolio-status" data-id="${escapeHtml(proj.id)}" class="px-2.5 py-2 sm:py-1.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs font-medium cursor-pointer">
                   ${['기획중', '제작중', '완성', '운영중', '배포완료'].map(s => `<option value="${s}" ${proj.status === s ? 'selected' : ''}>${s}</option>`).join('')}
                 </select>
               </div>
@@ -807,22 +823,22 @@
               ${vids.length === 0 ? `<p class="text-xs text-slate-400 dark:text-zinc-500 py-2">아직 저장된 영상이 없습니다.</p>` : `
                 <div class="space-y-1.5">
                   ${vids.slice(0, 3).map(v => `
-                    <div class="group flex items-center justify-between gap-2.5 p-2 rounded-xl bg-slate-50 dark:bg-zinc-800/60 hover:bg-slate-100 dark:hover:bg-zinc-800 transition">
+                    <div class="group flex items-center justify-between gap-2 p-2.5 sm:p-2 rounded-xl bg-slate-50 dark:bg-zinc-800/60 hover:bg-slate-100 dark:hover:bg-zinc-800 transition">
                       <button type="button" data-action="yt-preview-video" data-id="${escapeHtml(v.id)}" class="flex items-center gap-2.5 min-w-0 text-left flex-1 cursor-pointer">
-                        <div class="w-16 h-9 rounded-lg overflow-hidden bg-slate-200 dark:bg-zinc-700 shrink-0 relative">
+                        <div class="w-20 h-11 sm:w-16 sm:h-9 rounded-lg overflow-hidden bg-slate-200 dark:bg-zinc-700 shrink-0 relative">
                           <img src="${escapeHtml(v.thumbnailUrl)}" alt="" class="w-full h-full object-cover" onerror="this.style.display='none'" />
                           ${v.duration ? `<span class="absolute bottom-0.5 right-0.5 px-1 rounded bg-black/80 text-[9px] text-white font-medium">${escapeHtml(v.duration)}</span>` : ''}
                         </div>
                         <div class="min-w-0 flex-1">
-                          <p class="text-xs font-medium truncate ${v.watched ? 'line-through text-slate-400 dark:text-zinc-500' : ''}">${escapeHtml(v.title)}</p>
-                          ${v.memo ? `<p class="text-[11px] text-slate-500 dark:text-zinc-400 truncate">${escapeHtml(v.memo)}</p>` : ''}
+                          <p class="text-xs font-semibold line-clamp-2 leading-snug ${v.watched ? 'line-through text-slate-400 dark:text-zinc-500' : ''}">${escapeHtml(v.title)}</p>
+                          ${v.memo ? `<p class="text-[11px] text-slate-500 dark:text-zinc-400 truncate mt-0.5">${escapeHtml(v.memo)}</p>` : ''}
                         </div>
                       </button>
-                      <div class="flex items-center gap-1 shrink-0">
-                        <button type="button" data-action="yt-toggle-watched" data-id="${escapeHtml(v.id)}" title="${v.watched ? '시청 완료 해제' : '시청 완료 표시'}" class="p-1 rounded-md ${v.watched ? 'text-emerald-600' : 'text-slate-400 hover:text-emerald-600'} cursor-pointer">
+                      <div class="flex items-center gap-0.5 shrink-0">
+                        <button type="button" data-action="yt-toggle-watched" data-id="${escapeHtml(v.id)}" title="${v.watched ? '시청 완료 해제' : '시청 완료 표시'}" class="w-8 h-8 inline-flex items-center justify-center rounded-lg ${v.watched ? 'text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40' : 'text-slate-400 hover:text-emerald-600'} cursor-pointer">
                           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                         </button>
-                        <a href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer" title="유튜브에서 보기" class="p-1 rounded-md text-slate-400 hover:text-red-600">
+                        <a href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer" title="유튜브에서 보기" class="w-8 h-8 inline-flex items-center justify-center rounded-lg text-slate-400 hover:text-red-600">
                           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                         </a>
                       </div>
@@ -883,22 +899,22 @@
               <h4 class="text-sm font-bold leading-snug line-clamp-2 ${v.watched ? 'text-slate-400 dark:text-zinc-500' : ''}">${escapeHtml(v.title)}</h4>
               ${v.memo ? `<p class="text-xs text-slate-500 dark:text-zinc-400 line-clamp-2">${escapeHtml(v.memo)}</p>` : ''}
             </div>
-            <div class="pt-2 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between gap-1">
+            <div class="pt-2.5 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between gap-1">
               <div class="flex items-center gap-1">
-                <button type="button" data-action="yt-toggle-watched" data-id="${escapeHtml(v.id)}" title="시청 완료" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 ${v.watched ? 'text-emerald-600' : 'text-slate-400'} cursor-pointer">
+                <button type="button" data-action="yt-toggle-watched" data-id="${escapeHtml(v.id)}" title="시청 완료" class="w-9 h-9 inline-flex items-center justify-center rounded-xl hover:bg-slate-100 dark:hover:bg-zinc-800 ${v.watched ? 'text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40' : 'text-slate-400'} cursor-pointer">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                 </button>
-                <button type="button" data-action="yt-toggle-watch-later" data-id="${escapeHtml(v.id)}" title="나중에 볼 영상" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 ${v.watchLater ? 'text-amber-500' : 'text-slate-400'} cursor-pointer">
+                <button type="button" data-action="yt-toggle-watch-later" data-id="${escapeHtml(v.id)}" title="나중에 볼 영상" class="w-9 h-9 inline-flex items-center justify-center rounded-xl hover:bg-slate-100 dark:hover:bg-zinc-800 ${v.watchLater ? 'text-amber-500 bg-amber-50 dark:bg-amber-950/40' : 'text-slate-400'} cursor-pointer">
                   <svg class="w-4 h-4" fill="${v.watchLater ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 </button>
-                <button type="button" data-action="yt-edit-video" data-id="${escapeHtml(v.id)}" title="수정" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-400 hover:text-slate-700 cursor-pointer">
+                <button type="button" data-action="yt-edit-video" data-id="${escapeHtml(v.id)}" title="수정" class="w-9 h-9 inline-flex items-center justify-center rounded-xl hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-400 hover:text-slate-700 cursor-pointer">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
                 </button>
-                <button type="button" data-action="yt-delete-video" data-id="${escapeHtml(v.id)}" title="삭제" class="p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/30 text-slate-400 hover:text-red-600 cursor-pointer">
+                <button type="button" data-action="yt-delete-video" data-id="${escapeHtml(v.id)}" title="삭제" class="w-9 h-9 inline-flex items-center justify-center rounded-xl hover:bg-red-50 dark:hover:bg-red-950/30 text-slate-400 hover:text-red-600 cursor-pointer">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                 </button>
               </div>
-              <a href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-slate-600 dark:text-zinc-300 hover:text-red-600 px-2 py-1 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800">열기 ↗</a>
+              <a href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-slate-700 dark:text-zinc-200 hover:text-red-600 px-3 py-2 rounded-xl bg-slate-100 dark:bg-zinc-800">열기 ↗</a>
             </div>
           </div>
         </article>`;
@@ -964,23 +980,23 @@
               <p class="text-xs text-slate-500 dark:text-zinc-400">채널 ${state.ytChannels.length}개 · 저장 영상 ${state.ytVideos.length}개 · 시청 완료 ${watchedCount}개 · 나중에 볼 영상 ${wlCount}개</p>
             </div>
           </div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <button type="button" data-action="yt-add-channel" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer">
+          <div class="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
+            <button type="button" data-action="yt-add-channel" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer">
               <span>+ 채널 추가</span>
             </button>
-            <button type="button" data-action="yt-add-video" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-800 dark:text-zinc-100 text-xs sm:text-sm font-semibold transition cursor-pointer">
+            <button type="button" data-action="yt-add-video" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-800 dark:text-zinc-100 text-xs sm:text-sm font-semibold transition cursor-pointer">
               <span>+ 영상 북마크</span>
             </button>
           </div>
         </div>
 
         <!-- Sub-tabs + Search + Sort -->
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          <div class="inline-flex p-1 rounded-xl bg-slate-200/70 dark:bg-zinc-800/80 self-start overflow-x-auto max-w-full no-scrollbar">
-            <button type="button" data-action="yt-subtab" data-subtab="channels" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer whitespace-nowrap ${state.ytSubTab === 'channels' ? 'bg-white dark:bg-zinc-900 text-slate-900 dark:text-white shadow-xs' : 'text-slate-600 dark:text-zinc-400'}">채널 목록 <span class="ml-0.5 text-xs opacity-75">${state.ytChannels.length}</span></button>
-            <button type="button" data-action="yt-subtab" data-subtab="videos" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer whitespace-nowrap ${state.ytSubTab === 'videos' ? 'bg-white dark:bg-zinc-900 text-slate-900 dark:text-white shadow-xs' : 'text-slate-600 dark:text-zinc-400'}">저장된 영상 <span class="ml-0.5 text-xs opacity-75">${state.ytVideos.length}</span></button>
-            <button type="button" data-action="yt-subtab" data-subtab="watchLater" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer whitespace-nowrap ${state.ytSubTab === 'watchLater' ? 'bg-white dark:bg-zinc-900 text-slate-900 dark:text-white shadow-xs' : 'text-slate-600 dark:text-zinc-400'}">나중에 볼 영상 <span class="ml-0.5 text-xs opacity-75">${wlCount}</span></button>
-            <button type="button" data-action="yt-subtab" data-subtab="docs" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer whitespace-nowrap ${state.ytSubTab === 'docs' ? 'bg-white dark:bg-zinc-900 text-slate-900 dark:text-white shadow-xs' : 'text-slate-600 dark:text-zinc-400'}">공식 문서·사이트 <span class="ml-0.5 text-xs opacity-75">${state.resources.length}</span></button>
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 sm:gap-3">
+          <div class="flex p-1 rounded-xl bg-slate-200/70 dark:bg-zinc-800/80 w-full sm:w-auto sm:self-start overflow-x-auto no-scrollbar">
+            <button type="button" data-action="yt-subtab" data-subtab="channels" class="flex-1 sm:flex-none px-3 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer whitespace-nowrap ${state.ytSubTab === 'channels' ? 'bg-white dark:bg-zinc-900 text-slate-900 dark:text-white shadow-xs' : 'text-slate-600 dark:text-zinc-400'}">채널 <span class="ml-0.5 text-xs opacity-75">${state.ytChannels.length}</span></button>
+            <button type="button" data-action="yt-subtab" data-subtab="videos" class="flex-1 sm:flex-none px-3 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer whitespace-nowrap ${state.ytSubTab === 'videos' ? 'bg-white dark:bg-zinc-900 text-slate-900 dark:text-white shadow-xs' : 'text-slate-600 dark:text-zinc-400'}">영상 <span class="ml-0.5 text-xs opacity-75">${state.ytVideos.length}</span></button>
+            <button type="button" data-action="yt-subtab" data-subtab="watchLater" class="flex-1 sm:flex-none px-3 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer whitespace-nowrap ${state.ytSubTab === 'watchLater' ? 'bg-white dark:bg-zinc-900 text-slate-900 dark:text-white shadow-xs' : 'text-slate-600 dark:text-zinc-400'}">나중에 <span class="ml-0.5 text-xs opacity-75">${wlCount}</span></button>
+            <button type="button" data-action="yt-subtab" data-subtab="docs" class="flex-1 sm:flex-none px-3 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer whitespace-nowrap ${state.ytSubTab === 'docs' ? 'bg-white dark:bg-zinc-900 text-slate-900 dark:text-white shadow-xs' : 'text-slate-600 dark:text-zinc-400'}">공식문서 <span class="ml-0.5 text-xs opacity-75">${state.resources.length}</span></button>
           </div>
 
           ${state.ytSubTab !== 'docs' ? `
@@ -1125,12 +1141,43 @@
     document.getElementById('ytPlayerModal').classList.remove('hidden');
   }
 
-  // Global Header & Modal Listeners
+  // Global Header, Mobile Bottom Nav & Modal Listeners
+  function switchTab(tab, scrollTop) {
+    state.activeTab = tab;
+    render();
+    if (scrollTop) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
   document.querySelectorAll('.nav-tab').forEach(btn => {
-    btn.addEventListener('click', () => {
-      state.activeTab = btn.dataset.tab;
-      render();
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab, false));
+  });
+
+  document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab, true));
+  });
+
+  // Backdrop click & Escape key close for all modals
+  const ALL_MODALS = [
+    'settingsModal', 'taskModal', 'logModal', 'portfolioModal',
+    'ideaModal', 'resourceModal', 'ytChannelModal', 'ytVideoModal',
+    'ytPlayerModal', 'confirmModal'
+  ];
+  ALL_MODALS.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('click', e => {
+      if (e.target === el) closeModal(id);
     });
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      ALL_MODALS.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && !el.classList.contains('hidden')) closeModal(id);
+      });
+    }
   });
 
   document.getElementById('btnAddLogTop').addEventListener('click', () => openLogModal());
@@ -1453,6 +1500,9 @@
         render();
         showToast('과제를 삭제했습니다.');
       }
+    } else if (action === 'toggle-routine-drawer') {
+      state.routineOpenMobile = !state.routineOpenMobile;
+      render();
     } else if (action === 'reset-routines') {
       state.routines.forEach(r => { r.done = false; });
       saveState();

@@ -8,8 +8,29 @@ html.dark {
   color-scheme: dark;
 }
 
+html,
+body {
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
 body {
   font-family: 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overscroll-behavior-y: contain;
+}
+
+/* Prevent iOS Safari auto-zoom on form focus */
+@media (max-width: 639px) {
+  input[type="text"],
+  input[type="url"],
+  input[type="date"],
+  input[type="number"],
+  input[type="search"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -34,8 +55,39 @@ body {
   -webkit-backdrop-filter: blur(10px);
 }
 
+.safe-pb {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.safe-mb-nav {
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 768px) {
+  .safe-mb-nav {
+    padding-bottom: 2.5rem;
+  }
+}
+
+.sheet-panel {
+  max-height: 90dvh;
+  overflow-y: auto;
+  animation: sheetUp 0.2s ease-out;
+}
+
+@keyframes sheetUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .fade-in {
-  animation: fadeIn 0.22s ease-out;
+  animation: fadeIn 0.2s ease-out;
 }
 
 @keyframes fadeIn {
@@ -47,6 +99,20 @@ body {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* Mobile bottom nav active indicator */
+.mobile-nav-btn.is-active {
+  color: #4f46e5;
+}
+.dark .mobile-nav-btn.is-active {
+  color: #818cf8;
+}
+.mobile-nav-btn.is-active .mobile-nav-pill {
+  background-color: #eef2ff;
+}
+.dark .mobile-nav-btn.is-active .mobile-nav-pill {
+  background-color: rgba(79, 70, 229, 0.22);
 }
 
 .track-badge-기초 {
